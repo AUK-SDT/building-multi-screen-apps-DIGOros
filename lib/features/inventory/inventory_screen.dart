@@ -130,38 +130,81 @@ class _InventoryGridItemState extends State<_InventoryGridItem> {
   void _showItemDetails(BuildContext context, Item item) {
     showDialog(
       context: context,
-      builder: (_) => AlertDialog(
-        title: Text(item.name),
-        content: item.isEmpty
-            ? const Text('This slot is currently empty.')
-            : SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (item.imagePath.isNotEmpty)
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.asset(
-                          item.imagePath,
-                          height: 150,
-                          width: double.infinity,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    const SizedBox(height: 12),
-                    Text(item.description),
-                    const SizedBox(height: 8),
-                    Text('Price: \$${item.price.toStringAsFixed(0)}'),
-                    if (item.durability != null)
-                      Text('Durability: ${item.durability!.label}'),
-                  ],
+      builder: (context) => AlertDialog(
+        backgroundColor: Theme.of(context).cardTheme.color,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(
+            color: item.isLegendary ? Colors.orange : Colors.white24,
+            width: 2,
+          ),
+        ),
+        title: Text(
+          item.name,
+          style: const TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+            fontSize: 24,
+          ),
+          textAlign: TextAlign.center,
+        ),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    item.imagePath,
+                    height: 150,
+                    width: 150,
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      height: 150,
+                      width: 150,
+                      color: Colors.white10,
+                      child: const Icon(Icons.broken_image, color: Colors.white24, size: 64),
+                    ),
+                  ),
                 ),
-              ),
+                const SizedBox(height: 24),
+                Text(
+                  item.description,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 16,
+                    height: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                if (item.durability != null) ...[
+                  Text(
+                    'Durability: ${item.durability!.label}',
+                    style: const TextStyle(color: Colors.orangeAccent),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                Text(
+                  'Value: ${item.price.toInt()} Gold',
+                  style: const TextStyle(
+                    color: Colors.white54,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Close'),
+            onPressed: () => Navigator.pop(context),
+            child: const Text(
+              'Close',
+              style: TextStyle(color: Colors.orangeAccent, fontSize: 16),
+            ),
           ),
         ],
       ),
